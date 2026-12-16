@@ -14,7 +14,7 @@ ACL.createChatListGuard = function () {
             }
             ${item} { position: relative !important; }
             ${item}::after {
-                content: "Chat protegido" !important;
+                content: "🔒 Chat protegido" !important;
                 visibility: visible !important;
                 position: absolute !important;
                 inset: 0 !important;
@@ -23,9 +23,10 @@ ACL.createChatListGuard = function () {
                 padding: 0 10px !important;
                 overflow: hidden !important;
                 white-space: nowrap !important;
-                font-size: 14px !important;
-                font-style: italic !important;
-                opacity: 0.75 !important;
+                font-size: 13px !important;
+                font-weight: 500 !important;
+                letter-spacing: 0.01em !important;
+                opacity: 0.78 !important;
             }
         `;
     }
@@ -44,7 +45,7 @@ ACL.createChatListGuard = function () {
             transition: none !important;
         }
         ${search}::after {
-            content: "Búsqueda bloqueada por AI Chat Locker. Pulsa Escape para cerrarla." !important;
+            content: "🔒 Búsqueda bloqueada por AI Chat Locker · Pulsa Escape para cerrar" !important;
             visibility: visible !important;
             position: absolute !important;
             inset: 0 !important;
@@ -53,7 +54,10 @@ ACL.createChatListGuard = function () {
             justify-content: center !important;
             padding: 24px !important;
             text-align: center !important;
-            font-size: 15px !important;
+            font-size: 14.5px !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.01em !important;
+            backdrop-filter: blur(8px) !important;
         }
     `;
 

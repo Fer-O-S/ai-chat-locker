@@ -8,20 +8,48 @@
     // Chat abierto en la pestaña activa, si lo hay
     let currentChat = null;
 
-    function render(titleText, bodyText, formOptions, extra = []) {
+    function applyBadgeState(badge, state) {
+        badge.classList.remove("is-loading", "is-error", "is-unlocked");
+        if (state === "loading" || state === "busy") {
+            badge.classList.add("is-loading");
+        } else if (state === "error") {
+            void badge.offsetWidth;
+            badge.classList.add("is-error");
+        } else if (state === "success" || state === "unlocked") {
+            badge.classList.add("is-unlocked");
+        }
+    }
+
+    function render(titleText, bodyText, formOptions, extra = [], badgeState = "idle") {
         if (form) form.destroy();
-        form = formOptions ? ACL.createPinForm(formOptions) : null;
-        app.replaceChildren(
-            ACL.el("h1", { class: "acl-title", text: titleText }),
-            ACL.el("p", { class: "acl-text", text: bodyText }),
+        const badge = ACL.lockIcon();
+        applyBadgeState(badge, badgeState);
+
+        form = formOptions
+            ? ACL.createPinForm({ ...formOptions, onStateChange: state => applyBadgeState(badge, state) })
+            : null;
+
+        const head = ACL.el("header", { class: "acl-head" }, [
+            badge,
+            ACL.el("div", {}, [
+                ACL.el("h1", { class: "acl-title", text: titleText }),
+                ACL.el("p", { class: "acl-text", text: bodyText })
+            ])
+        ]);
+
+        const body = ACL.el("div", { class: "acl-view" }, [
             ...(form ? [form.element] : []),
             ...extra
-        );
+        ]);
+
+        app.replaceChildren(head, body);
         if (form) form.focus();
     }
 
-    function secondaryButton(label, onClick) {
-        const button = ACL.el("button", { class: "acl-secondary", type: "button", text: label });
+    function secondaryButton(label, onClick, { variant = "", icon = null } = {}) {
+        const className = variant === "accent" ? "acl-secondary acl-secondary-accent" : "acl-secondary";
+        const children = icon ? [ACL.smallIcon(icon), label] : [label];
+        const button = ACL.el("button", { class: className, type: "button" }, children);
         button.addEventListener("click", onClick);
         return button;
     }
@@ -37,7 +65,7 @@
             window.close();
             // La pestaña de ajustes puede seguir abierta: vuelve a pedir el PIN
             start();
-        });
+        }, { icon: "lock" });
     }
 
     async function findCurrentChat() {
@@ -62,7 +90,7 @@
             const response = await ACL.send({ type: "protect-chat", ...currentChat });
             if (response.ok) onDone();
             else renderUnavailable();
-        })];
+        }, { variant: "accent", icon: "shield" })];
     }
 
     function renderSetup() {
@@ -79,7 +107,7 @@
     }
 
     function renderAccess(status, message = "") {
-        render("Ajustes", "Escribe tu PIN para cambiarlos.", {
+        render("AI Chat Locker", "Escribe tu PIN para abrir los ajustes.", {
             fields: [{ name: "pin", label: "PIN" }],
             submitLabel: "Abrir ajustes",
             submit: values => ACL.send({ type: "verify-pin", pin: values.pin }),
@@ -114,13 +142,19 @@
             input.checked = value === selected;
             return ACL.el("label", { class: "acl-option" }, [input, label]);
         });
-        return ACL.el("fieldset", { class: "acl-options" }, [ACL.el("legend", { text: legend }), ...labels]);
+        return ACL.el("fieldset", { class: "acl-options" }, [
+            ACL.el("legend", { text: legend }),
+            ACL.el("div", { class: "acl-options-grid" }, labels)
+        ]);
     }
 
     function chatListSection(status, save) {
         if (status.mode !== "chats") return [];
         const section = ACL.el("section", { class: "acl-section" }, [
-            ACL.el("h2", { class: "acl-subtitle", text: `Chats protegidos (${status.chats.length})` })
+            ACL.el("h2", { class: "acl-subtitle" }, [
+                "Chats protegidos",
+                ACL.el("span", { class: "acl-count", text: String(status.chats.length) })
+            ])
         ]);
         section.append(...protectButtons(status, () => renderSettings("Chat protegido.")));
 
@@ -135,9 +169,15 @@
             const isCurrent = currentChat && currentChat.site === chat.site && currentChat.id === chat.id;
             const date = new Date(chat.addedAt).toLocaleString("es", { dateStyle: "short", timeStyle: "short" });
             const label = isCurrent ? `${site.label}, este chat` : `${site.label}, ${date}`;
-            const remove = ACL.el("button", { class: "acl-link", type: "button", text: "Quitar", "aria-label": `Quitar protección: ${label}` });
+            const remove = ACL.el("button", {
+                class: "acl-link acl-link-danger",
+                type: "button",
+                text: "Quitar",
+                "aria-label": `Quitar protección: ${label}`
+            });
             remove.addEventListener("click", () => save({ type: "unprotect-chat", site: chat.site, id: chat.id }, "Protección quitada."));
             return ACL.el("li", { class: "acl-row" }, [
+                ACL.el("span", { class: "acl-site-dot", "data-site": chat.site, "aria-hidden": "true" }),
                 ACL.el("span", { class: "acl-row-label", text: label }),
                 ACL.el("a", { class: "acl-link", href: site.chatUrl(chat.id), target: "_blank", rel: "noreferrer", text: "Abrir", "aria-label": `Abrir: ${label}` }),
                 remove
@@ -192,11 +232,11 @@
             feedback,
             error,
             ACL.el("div", { class: "acl-actions" }, [secondaryButton("Cambiar PIN", renderChangePin), lockButton()])
-        ]);
+        ], "unlocked");
     }
 
     function renderUnavailable() {
-        render("No se pudo conectar con la extensión", "Cierra esta ventana y vuelve a abrirla.");
+        render("No se pudo conectar con la extensión", "Cierra esta ventana y vuelve a abrirla.", null, [], "error");
     }
 
     async function start(message = "") {

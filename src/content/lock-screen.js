@@ -5,10 +5,12 @@ ACL.createLockScreen = function ({ onUnlock }) {
     const root = host.attachShadow({ mode: "closed" });
     root.adoptedStyleSheets = [ACL.createStyleSheet()];
 
+    const badge = ACL.lockIcon();
     const title = ACL.el("h1", { class: "acl-title", id: "acl-title" });
     const text = ACL.el("p", { class: "acl-text", id: "acl-text" });
+    const head = ACL.el("header", { class: "acl-head" }, [badge, title, text]);
     const content = ACL.el("div");
-    const card = ACL.el("div", { class: "acl-card" }, [ACL.lockIcon(), title, text, content]);
+    const card = ACL.el("div", { class: "acl-card" }, [head, content]);
     const dialog = ACL.el("dialog", {
         class: "acl-root acl-screen",
         "aria-labelledby": "acl-title",
@@ -19,6 +21,18 @@ ACL.createLockScreen = function ({ onUnlock }) {
     let form = null;
     let shown = false;
     let mode = "loading";
+
+    function setBadgeState(state) {
+        badge.classList.remove("is-loading", "is-error", "is-unlocked");
+        if (state === "loading" || state === "busy") {
+            badge.classList.add("is-loading");
+        } else if (state === "error") {
+            void badge.offsetWidth;
+            badge.classList.add("is-error");
+        } else if (state === "success") {
+            badge.classList.add("is-unlocked");
+        }
+    }
 
     function isPlaced() {
         return host.isConnected && host.parentNode === document.documentElement;
@@ -42,10 +56,14 @@ ACL.createLockScreen = function ({ onUnlock }) {
         mode = newMode;
         // En un chat público la carga dura un instante: la tarjeta solo aparece si se alarga
         card.classList.toggle("acl-delayed", mode === "loading");
+        setBadgeState(mode === "loading" ? "loading" : mode === "unavailable" ? "error" : "idle");
         if (form) form.destroy();
-        form = formOptions ? ACL.createPinForm(formOptions) : null;
+        form = formOptions
+            ? ACL.createPinForm({ ...formOptions, onStateChange: setBadgeState })
+            : null;
         title.textContent = titleText;
         text.textContent = bodyText;
+        content.className = mode === "loading" ? "" : "acl-view";
         content.replaceChildren(...(form ? [form.element] : []), ...extra);
         if (shown && form) form.focus();
     }
