@@ -9,12 +9,14 @@
     let currentChat = null;
 
     function applyBadgeState(badge, state) {
-        badge.classList.remove("is-loading", "is-error", "is-unlocked");
+        badge.classList.remove("is-loading", "is-error", "is-countdown", "is-unlocked");
         if (state === "loading" || state === "busy") {
             badge.classList.add("is-loading");
         } else if (state === "error") {
             void badge.offsetWidth;
             badge.classList.add("is-error");
+        } else if (state === "countdown") {
+            badge.classList.add("is-countdown");
         } else if (state === "success" || state === "unlocked") {
             badge.classList.add("is-unlocked");
         }

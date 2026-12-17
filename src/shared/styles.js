@@ -8,153 +8,144 @@ ACL.createStyleSheet = function () {
         }
 
         :host {
+            all: initial;
             display: block !important;
             visibility: visible !important;
             opacity: 1 !important;
         }
 
         .acl-root {
-            --page: #f4f6fb;
-            --glow-1: rgba(99, 102, 241, 0.16);
-            --glow-2: rgba(14, 165, 233, 0.13);
-            --glow-3: rgba(168, 85, 247, 0.08);
-            --card: rgba(255, 255, 255, 0.90);
-            --card-solid: #ffffff;
-            --card-border: rgba(15, 23, 42, 0.08);
-            --card-highlight: rgba(255, 255, 255, 0.95);
+            --font-display: "Charter", "Sitka Subheading", "Sitka Heading", "Bitstream Charter", "Liberation Serif", Georgia, serif;
+            --font-ui: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", "Liberation Sans", sans-serif;
+            --page: #E9EEEC;
+            --card: #F8FAF9;
+            --card-solid: #F8FAF9;
+            --card-border: #CFD8D5;
+            --card-highlight: rgba(255, 255, 255, 0.90);
             --card-shadow:
-                0 1px 2px rgba(15, 23, 42, 0.05),
-                0 20px 44px -12px rgba(15, 23, 42, 0.14),
-                0 0 0 1px rgba(15, 23, 42, 0.04);
-            --text: #0f172a;
-            --muted: #526075;
-            --line: rgba(15, 23, 42, 0.14);
-            --line-hover: rgba(15, 23, 42, 0.28);
-            --soft: #eef2f7;
-            --soft-hover: #e2e8f0;
-            --input-bg: #f8fafc;
-            --accent: #4f46e5;
-            --accent-2: #6366f1;
-            --accent-hover: #4338ca;
-            --accent-text: #4338ca;
-            --accent-soft: rgba(79, 70, 229, 0.10);
-            --accent-soft-hover: rgba(79, 70, 229, 0.16);
-            --accent-border: rgba(79, 70, 229, 0.26);
-            --accent-ring: rgba(79, 70, 229, 0.24);
-            --accent-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
-            --on-accent: #ffffff;
-            --danger: #be123c;
-            --danger-bg: rgba(225, 29, 72, 0.08);
-            --danger-border: rgba(225, 29, 72, 0.24);
-            --danger-ring: rgba(225, 29, 72, 0.20);
-            --ok: #047857;
-            --ok-2: #059669;
-            --ok-bg: rgba(5, 150, 105, 0.10);
-            --ok-border: rgba(5, 150, 105, 0.26);
-            --warn: #b45309;
-            --warn-bg: rgba(217, 119, 6, 0.11);
-            --warn-border: rgba(217, 119, 6, 0.28);
-            --site-chatgpt: #10a37f;
-            --site-claude: #d97757;
-            --site-gemini: #3b82f6;
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+                0 1px 2px rgba(18, 32, 36, 0.06),
+                0 16px 32px -16px rgba(18, 32, 36, 0.14);
+            --canvas-well: rgba(14, 83, 97, 0.055);
+            --text: #122024;
+            --muted: #46595F;
+            --line: #6F8388;
+            --line-hover: #46595F;
+            --soft: #E2E8E6;
+            --soft-hover: #D5DFDC;
+            --input-bg: #EFF3F2;
+            --input-focus-bg: #FFFFFF;
+            --accent: #0E5361;
+            --accent-hover: #0A404B;
+            --accent-busy: #0A404B;
+            --accent-text: #0B4753;
+            --accent-soft: #E2F0F2;
+            --accent-soft-hover: #D2E7EA;
+            --accent-border: #5C939E;
+            --accent-ring: rgba(14, 83, 97, 0.22);
+            --on-accent: #FFFFFF;
+            --danger: #9F1D35;
+            --danger-bg: #FBECEF;
+            --danger-border: #E3A9B4;
+            --danger-ring: rgba(159, 29, 53, 0.20);
+            --ok: #116346;
+            --ok-bg: #E8F5EE;
+            --ok-border: #99CEB7;
+            --warn: #8A4B08;
+            --warn-bg: #FAF1E1;
+            --warn-border: #DFC08E;
+            --site-chatgpt: #138A6B;
+            --site-claude: #C46545;
+            --site-gemini: #2D6CDF;
+            --acl-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+            --acl-ease-latch: cubic-bezier(0.16, 1, 0.3, 1);
+            --acl-ease-press: cubic-bezier(0.2, 0, 0, 1);
+            --acl-ease-damp: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+            --acl-dur-press: 90ms;
+            --acl-dur-ui: 160ms;
+            --acl-dur-reveal: 240ms;
+            --acl-dur-reject: 280ms;
             color: var(--text);
             color-scheme: light dark;
-            font: 400 14.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font: 400 14.5px/1.52 var(--font-ui);
+            letter-spacing: normal;
+            word-spacing: normal;
+            text-transform: none;
             -webkit-font-smoothing: antialiased;
             text-align: left;
         }
 
         @media (prefers-color-scheme: dark) {
             .acl-root {
-                --page: #090b12;
-                --glow-1: rgba(99, 102, 241, 0.24);
-                --glow-2: rgba(20, 184, 166, 0.15);
-                --glow-3: rgba(139, 92, 246, 0.13);
-                --card: rgba(18, 22, 34, 0.86);
-                --card-solid: #121622;
-                --card-border: rgba(148, 163, 184, 0.14);
-                --card-highlight: rgba(255, 255, 255, 0.08);
+                --page: #121C20;
+                --card: #19252A;
+                --card-solid: #19252A;
+                --card-border: #26353B;
+                --card-highlight: rgba(235, 242, 243, 0.06);
                 --card-shadow:
-                    0 2px 4px rgba(0, 0, 0, 0.38),
-                    0 24px 56px -12px rgba(0, 0, 0, 0.72),
-                    0 0 42px -14px rgba(99, 102, 241, 0.18);
-                --text: #f4f6fb;
-                --muted: #94a3b8;
-                --line: rgba(148, 163, 184, 0.20);
-                --line-hover: rgba(148, 163, 184, 0.38);
-                --soft: rgba(30, 38, 56, 0.85);
-                --soft-hover: rgba(41, 51, 74, 0.95);
-                --input-bg: rgba(9, 11, 18, 0.62);
-                --accent: #6366f1;
-                --accent-2: #818cf8;
-                --accent-hover: #7578f8;
-                --accent-text: #a5b4fc;
-                --accent-soft: rgba(99, 102, 241, 0.16);
-                --accent-soft-hover: rgba(99, 102, 241, 0.24);
-                --accent-border: rgba(129, 140, 248, 0.32);
-                --accent-ring: rgba(129, 140, 248, 0.32);
-                --accent-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.54);
-                --on-accent: #ffffff;
-                --danger: #fda4af;
-                --danger-bg: rgba(244, 63, 94, 0.13);
-                --danger-border: rgba(251, 113, 133, 0.28);
-                --danger-ring: rgba(251, 113, 133, 0.25);
-                --ok: #6ee7b7;
-                --ok-2: #10b981;
-                --ok-bg: rgba(16, 185, 129, 0.14);
-                --ok-border: rgba(52, 211, 153, 0.28);
-                --warn: #fcd34d;
-                --warn-bg: rgba(245, 158, 11, 0.14);
-                --warn-border: rgba(251, 191, 36, 0.30);
-                --site-chatgpt: #34d399;
-                --site-claude: #fb923c;
-                --site-gemini: #60a5fa;
+                    0 2px 4px rgba(4, 10, 12, 0.42),
+                    0 20px 44px -18px rgba(4, 10, 12, 0.65);
+                --canvas-well: rgba(100, 181, 194, 0.07);
+                --text: #EBF2F3;
+                --muted: #94AAB0;
+                --line: #677E85;
+                --line-hover: #8CA4AC;
+                --soft: #0E1619;
+                --soft-hover: #213138;
+                --input-bg: #0E1619;
+                --input-focus-bg: #121D22;
+                --accent: #64B5C2;
+                --accent-hover: #7AC4D0;
+                --accent-busy: #51A0AE;
+                --accent-text: #8AD0DC;
+                --accent-soft: #1B343B;
+                --accent-soft-hover: #23424B;
+                --accent-border: #4B8B97;
+                --accent-ring: rgba(100, 181, 194, 0.28);
+                --on-accent: #0A1A1E;
+                --danger: #F08A9B;
+                --danger-bg: #31181F;
+                --danger-border: #6E323F;
+                --danger-ring: rgba(240, 138, 155, 0.24);
+                --ok: #68CCA0;
+                --ok-bg: #132B23;
+                --ok-border: #2B624E;
+                --warn: #E5B869;
+                --warn-bg: #2E2312;
+                --warn-border: #664E27;
+                --site-chatgpt: #49C59F;
+                --site-claude: #E68F6B;
+                --site-gemini: #72A7F8;
             }
         }
 
         .acl-root, .acl-root * { box-sizing: border-box; }
         .acl-root [hidden] { display: none !important; }
 
-        /* Pantalla completa (bloqueo y página de opciones) con fondo aurora */
+        /* Lienzo completo estático (pantalla de bloqueo y página de opciones) */
         .acl-screen,
         .acl-page {
             isolation: isolate;
             background-color: var(--page);
-        }
-
-        .acl-screen::before,
-        .acl-page::before {
-            content: "";
-            position: fixed;
-            inset: -25%;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 22% 24%, var(--glow-1) 0%, transparent 48%),
-                radial-gradient(circle at 78% 76%, var(--glow-2) 0%, transparent 46%),
-                radial-gradient(circle at 72% 22%, var(--glow-3) 0%, transparent 42%);
-            animation: acl-aurora 18s ease-in-out infinite alternate;
-            will-change: transform;
+            background-image: radial-gradient(ellipse 72% 52% at 50% 0%, var(--canvas-well) 0%, transparent 72%);
+            background-repeat: no-repeat;
         }
 
         .acl-screen {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             max-width: none;
             max-height: none;
             margin: 0;
-            padding: 24px;
+            padding: clamp(16px, 3vw, 32px);
             border: none;
+            outline: none;
             overflow: auto;
         }
 
         .acl-screen[open] {
             display: flex;
-            animation: acl-fade-in 220ms var(--ease-out) both;
         }
 
         .acl-screen::backdrop {
@@ -168,27 +159,165 @@ ACL.createStyleSheet = function () {
             padding: 24px;
         }
 
-        /* Tarjeta principal */
+        /* Tarjeta principal compartida (página de opciones) */
         .acl-card {
             position: relative;
             width: 100%;
-            max-width: 384px;
+            max-width: 400px;
             margin: auto;
-            padding: 30px 28px 28px;
+            padding: 28px;
             background: var(--card);
             border: 1px solid var(--card-border);
-            border-radius: 20px;
+            border-radius: 14px;
             box-shadow: inset 0 1px 0 var(--card-highlight), var(--card-shadow);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            animation: acl-card-in 380ms var(--ease-out) both;
+            animation: acl-card-in var(--acl-dur-reveal) var(--acl-ease-settle) both;
         }
 
         .acl-card.acl-delayed {
-            animation: acl-appear 0s 0.5s both;
+            animation: acl-delayed-in 180ms var(--acl-ease-settle) 0.5s both;
         }
 
-        /* Encabezado e insignia animada del candado */
+        /* Arquitectura exclusiva de la pantalla de bloqueo */
+        .acl-lock-shell {
+            width: 100%;
+            max-width: 920px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(28px, 5.5vh, 56px);
+        }
+
+        .acl-lock-shell.acl-delayed {
+            animation: acl-delayed-in 180ms var(--acl-ease-settle) 0.5s both;
+        }
+
+        .acl-lock-shell[data-revealed="enter"] {
+            animation: acl-shell-in var(--acl-dur-reveal) var(--acl-ease-settle) both;
+        }
+
+        .acl-lock-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 52px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .acl-lock-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.005em;
+            color: var(--muted);
+        }
+
+        .acl-lock-brand .acl-btn-icon {
+            width: 15px;
+            height: 15px;
+            color: var(--accent-text);
+        }
+
+        .acl-lock-settings {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition:
+                transform var(--acl-dur-press) var(--acl-ease-press),
+                background-color 150ms var(--acl-ease-press),
+                border-color 150ms var(--acl-ease-press),
+                color 150ms var(--acl-ease-press);
+        }
+
+        .acl-lock-settings .acl-btn-icon {
+            width: 15px;
+            height: 15px;
+            color: var(--muted);
+            transition: color 150ms var(--acl-ease-press);
+        }
+
+        .acl-lock-settings:hover:enabled {
+            background: var(--soft);
+            border-color: var(--line-hover);
+        }
+
+        .acl-lock-settings:hover:enabled .acl-btn-icon {
+            color: var(--text);
+        }
+
+        .acl-lock-settings:active:enabled {
+            transform: scale(0.988);
+        }
+
+        .acl-lock-stage {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(340px, 400px);
+            align-items: start;
+            gap: clamp(28px, 5vw, 64px);
+        }
+
+        .acl-lock-shell[data-mode="loading"] .acl-lock-stage,
+        .acl-lock-shell[data-mode="unavailable"] .acl-lock-stage {
+            grid-template-columns: minmax(0, 520px);
+        }
+
+        .acl-lock-context {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .acl-lock-context .acl-text {
+            max-width: 44ch;
+            margin-top: 12px;
+            font-size: 15.5px;
+            line-height: 1.55;
+        }
+
+        .acl-lock-context-action {
+            margin-top: 24px;
+        }
+
+        .acl-lock-context-action .acl-primary {
+            width: auto;
+            min-width: 190px;
+            padding: 11px 22px;
+        }
+
+        .acl-lock-panel {
+            min-width: 0;
+            padding: 28px;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            box-shadow: inset 0 1px 0 var(--card-highlight), var(--card-shadow);
+        }
+
+        .acl-lock-panel .acl-form {
+            margin-top: 0;
+        }
+
+        .acl-lock-hint {
+            margin: 14px 0 0;
+            font-size: 13px;
+            line-height: 1.48;
+            color: var(--muted);
+        }
+
+        /* Encabezado y emblema «Obturador de Precisión» */
         .acl-head {
             display: flex;
             flex-direction: column;
@@ -200,91 +329,166 @@ ACL.createStyleSheet = function () {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
-            margin-bottom: 16px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 100%);
-            border: 1px solid var(--accent-border);
-            color: var(--accent-text);
-            box-shadow: 0 6px 16px -6px var(--accent-ring);
-            transition:
-                background-color 260ms var(--ease-out),
-                border-color 260ms var(--ease-out),
-                color 260ms var(--ease-out),
-                box-shadow 260ms var(--ease-out),
-                transform 320ms var(--ease-spring);
+            width: 52px;
+            height: 52px;
+            margin-bottom: 14px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: var(--accent);
+            transition: color 180ms var(--acl-ease-press);
         }
 
-        .acl-badge::after {
-            content: "";
-            position: absolute;
-            inset: -4px;
-            border-radius: 18px;
-            border: 1.5px solid var(--accent);
-            opacity: 0;
-            pointer-events: none;
+        .acl-screen .acl-badge {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 22px;
         }
 
-        .acl-badge.is-loading::after {
-            animation: acl-pulse-ring 1.7s var(--ease-out) infinite;
-        }
-
-        .acl-badge.is-error {
-            background: var(--danger-bg);
-            border-color: var(--danger-border);
-            color: var(--danger);
-            box-shadow: 0 6px 16px -6px var(--danger-ring);
-            animation: acl-shake 360ms ease-in-out;
-        }
-
-        .acl-badge.is-unlocked {
-            background: var(--ok-bg);
-            border-color: var(--ok-border);
-            color: var(--ok);
-            box-shadow: 0 8px 22px -6px var(--ok-border);
-            transform: scale(1.06);
+        .acl-page .acl-badge {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 14px;
         }
 
         .acl-icon {
             display: block;
-            width: 24px;
-            height: 24px;
+            width: 100%;
+            height: 100%;
             overflow: visible;
         }
 
-        .acl-lock-shackle {
-            transform-origin: 16px 11px;
-            transition: transform 300ms var(--ease-spring);
+        .acl-emblem-well {
+            fill: var(--soft);
+            stroke: var(--card-border);
+            transition:
+                fill 180ms var(--acl-ease-press),
+                stroke var(--acl-dur-ui) var(--acl-ease-press);
         }
 
-        .acl-badge.is-unlocked .acl-lock-shackle {
-            transform: translateY(-2.4px) rotate(18deg);
+        .acl-emblem-ticks {
+            opacity: 0.42;
+            transition: opacity var(--acl-dur-ui) var(--acl-ease-press);
         }
 
-        .acl-badge.is-loading .acl-icon {
-            animation: acl-breathe 1.6s ease-in-out infinite;
+        .acl-emblem-dial {
+            transform-box: view-box;
+            transform-origin: 40px 40px;
+            transition: transform var(--acl-dur-ui) var(--acl-ease-latch);
         }
 
+        .acl-emblem-body {
+            fill: var(--accent-soft);
+            transition: fill 180ms var(--acl-ease-press);
+        }
+
+        .acl-emblem-shackle {
+            transform-box: view-box;
+            transform-origin: 47.5px 39px;
+            transition: transform var(--acl-dur-ui) var(--acl-ease-latch);
+        }
+
+        .acl-lock-stage:has(.acl-lock-panel .acl-form:focus-within) .acl-badge:not(.is-error):not(.is-countdown):not(.is-unlocked) .acl-emblem-well,
+        .acl-card:has(.acl-form:focus-within) .acl-badge:not(.is-error):not(.is-countdown):not(.is-unlocked) .acl-emblem-well,
+        .acl-popup:has(.acl-form:focus-within) .acl-badge:not(.is-error):not(.is-countdown):not(.is-unlocked) .acl-emblem-well {
+            stroke: var(--accent-border);
+        }
+
+        .acl-lock-stage:has(.acl-lock-panel .acl-form:focus-within) .acl-badge:not(.is-error):not(.is-countdown):not(.is-unlocked) .acl-emblem-ticks {
+            opacity: 0.62;
+        }
+
+        .acl-badge.is-loading .acl-emblem-dial {
+            animation: acl-dial-spin 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .acl-badge.is-error {
+            color: var(--danger);
+        }
+
+        .acl-badge.is-error .acl-emblem-dial {
+            animation: acl-dial-recoil var(--acl-dur-reject) var(--acl-ease-damp);
+        }
+
+        .acl-badge.is-error .acl-emblem-body {
+            fill: var(--danger-bg);
+        }
+
+        .acl-badge.is-error .acl-emblem-well {
+            stroke: var(--danger-border);
+        }
+
+        .acl-badge.is-countdown {
+            color: var(--warn);
+        }
+
+        .acl-badge.is-countdown .acl-emblem-body {
+            fill: var(--warn-bg);
+        }
+
+        .acl-badge.is-countdown .acl-emblem-well {
+            stroke: var(--warn-border);
+        }
+
+        .acl-badge.is-unlocked {
+            color: var(--ok);
+        }
+
+        .acl-badge.is-unlocked .acl-emblem-body {
+            fill: var(--ok-bg);
+        }
+
+        .acl-badge.is-unlocked .acl-emblem-well {
+            stroke: var(--ok-border);
+        }
+
+        .acl-badge.is-unlocked .acl-emblem-dial {
+            transform: rotate(45deg);
+        }
+
+        .acl-badge.is-unlocked .acl-emblem-shackle {
+            transform: translateY(-3.2px) rotate(22deg);
+        }
+
+        /* Tipografía de títulos y textos */
         .acl-title {
             margin: 0 0 4px;
             font-size: 20px;
             line-height: 1.25;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-weight: 600;
+            letter-spacing: -0.015em;
             color: var(--text);
+        }
+
+        .acl-screen .acl-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(28px, 3.2vw, 38px);
+            line-height: 1.14;
+            font-weight: 600;
+            letter-spacing: -0.018em;
+            text-wrap: balance;
+        }
+
+        .acl-page .acl-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -0.015em;
         }
 
         .acl-text {
             margin: 0;
             color: var(--muted);
             font-size: 13.5px;
-            line-height: 1.45;
+            line-height: 1.48;
         }
 
         /* Transición suave al cambiar de vista */
         .acl-view {
-            animation: acl-view-in 240ms var(--ease-out) both;
+            animation: acl-view-in 180ms var(--acl-ease-settle) both;
         }
 
         .acl-form {
@@ -312,24 +516,33 @@ ACL.createStyleSheet = function () {
         }
 
         .acl-input-wrap.is-shaking {
-            animation: acl-shake 360ms ease-in-out;
+            animation: acl-shake var(--acl-dur-reject) var(--acl-ease-damp);
         }
 
         .acl-input {
             width: 100%;
             height: 44px;
-            padding: 0 44px 0 14px;
+            padding: 0 46px 0 14px;
             border: 1.5px solid var(--line);
-            border-radius: 12px;
+            border-radius: 9px;
             background: var(--input-bg);
             color: var(--text);
             font: inherit;
             font-size: 15.5px;
-            letter-spacing: 0.03em;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.015em;
             transition:
-                border-color 180ms ease,
-                background-color 180ms ease,
-                box-shadow 180ms ease;
+                border-color var(--acl-dur-ui) var(--acl-ease-press),
+                background-color var(--acl-dur-ui) var(--acl-ease-press),
+                box-shadow var(--acl-dur-ui) var(--acl-ease-press);
+        }
+
+        .acl-input[type="password"] {
+            letter-spacing: 0.08em;
+        }
+
+        .acl-input[type="text"] {
+            letter-spacing: 0.015em;
         }
 
         .acl-input:hover:not(:focus):not([aria-invalid="true"]) {
@@ -337,10 +550,10 @@ ACL.createStyleSheet = function () {
         }
 
         .acl-input:focus {
-            outline: none;
+            outline: 2px solid transparent;
             border-color: var(--accent);
-            background: var(--card-solid);
-            box-shadow: 0 0 0 3.5px var(--accent-ring);
+            background: var(--input-focus-bg);
+            box-shadow: 0 0 0 3px var(--accent-ring);
         }
 
         .acl-input[aria-invalid="true"] {
@@ -348,20 +561,33 @@ ACL.createStyleSheet = function () {
             box-shadow: 0 0 0 3px var(--danger-ring);
         }
 
+        .acl-form:has(.acl-primary.is-countdown) .acl-input {
+            background: var(--soft);
+            border-color: var(--line);
+        }
+
+        .acl-form:has(.acl-primary.is-countdown) .acl-input:focus {
+            border-color: var(--accent);
+            background: var(--input-focus-bg);
+        }
+
         .acl-toggle-vis {
             position: absolute;
-            right: 6px;
+            right: 4px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
             padding: 0;
             border: none;
-            border-radius: 8px;
+            border-radius: 7px;
             background: transparent;
             color: var(--muted);
-            transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+            transition:
+                background-color 150ms var(--acl-ease-press),
+                color 150ms var(--acl-ease-press),
+                transform var(--acl-dur-press) var(--acl-ease-press);
         }
 
         .acl-toggle-vis:hover {
@@ -370,13 +596,14 @@ ACL.createStyleSheet = function () {
         }
 
         .acl-toggle-vis:active {
-            transform: scale(0.92);
+            transform: scale(0.94);
         }
 
         .acl-toggle-vis svg {
             width: 18px;
             height: 18px;
             display: block;
+            animation: acl-eye-swap 140ms var(--acl-ease-press) both;
         }
 
         .acl-root button:focus-visible,
@@ -393,10 +620,13 @@ ACL.createStyleSheet = function () {
 
         .acl-root button:disabled {
             cursor: default;
+        }
+
+        .acl-root button:disabled:not(.is-loading):not(.is-success):not(.is-countdown) {
             opacity: 0.72;
         }
 
-        /* Botones principales y secundarios */
+        /* Botones principales y secundarios planos */
         .acl-primary,
         .acl-secondary {
             display: inline-flex;
@@ -406,33 +636,33 @@ ACL.createStyleSheet = function () {
             width: 100%;
             min-height: 44px;
             padding: 10px 16px;
-            border-radius: 12px;
+            border-radius: 9px;
             font-size: 14.5px;
             font-weight: 600;
             transition:
-                transform 140ms var(--ease-out),
-                background-color 180ms ease,
-                border-color 180ms ease,
-                box-shadow 180ms ease,
-                color 180ms ease,
-                filter 180ms ease;
+                transform var(--acl-dur-press) var(--acl-ease-press),
+                background-color 150ms var(--acl-ease-press),
+                border-color 150ms var(--acl-ease-press),
+                color 150ms var(--acl-ease-press);
         }
 
         .acl-primary {
             border: 1px solid transparent;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            background: var(--accent);
             color: var(--on-accent);
-            box-shadow: var(--accent-shadow);
         }
 
         .acl-primary:hover:enabled {
-            filter: brightness(1.07);
-            transform: translateY(-1px);
-            box-shadow: 0 12px 24px -6px var(--accent-ring);
+            background: var(--accent-hover);
         }
 
         .acl-primary:active:enabled {
-            transform: translateY(0) scale(0.985);
+            transform: scale(0.988);
+        }
+
+        .acl-primary.is-loading {
+            background: var(--accent-busy);
+            opacity: 1;
         }
 
         .acl-primary.is-loading::before {
@@ -442,13 +672,15 @@ ACL.createStyleSheet = function () {
             border: 2px solid currentColor;
             border-right-color: transparent;
             border-radius: 50%;
-            animation: acl-spin 650ms linear infinite;
             flex-shrink: 0;
+            animation:
+                acl-spin 720ms linear 120ms infinite,
+                acl-spinner-in 140ms var(--acl-ease-press) 120ms both;
         }
 
         .acl-primary.is-success {
-            background: linear-gradient(135deg, var(--ok-2) 0%, var(--ok) 100%);
-            box-shadow: 0 10px 22px -6px var(--ok-border);
+            background: var(--ok);
+            color: var(--on-accent);
             opacity: 1;
         }
 
@@ -456,13 +688,16 @@ ACL.createStyleSheet = function () {
             background: var(--warn-bg);
             border-color: var(--warn-border);
             color: var(--warn);
-            box-shadow: none;
             opacity: 1;
             font-variant-numeric: tabular-nums;
+            transition:
+                background-color 180ms var(--acl-ease-press),
+                border-color 180ms var(--acl-ease-press),
+                color 180ms var(--acl-ease-press);
         }
 
         .acl-secondary {
-            border: 1px solid var(--line);
+            border: 1.5px solid var(--line);
             background: transparent;
             color: var(--text);
             font-weight: 500;
@@ -471,11 +706,10 @@ ACL.createStyleSheet = function () {
         .acl-secondary:hover:enabled {
             background: var(--soft);
             border-color: var(--line-hover);
-            transform: translateY(-1px);
         }
 
         .acl-secondary:active:enabled {
-            transform: translateY(0) scale(0.985);
+            transform: scale(0.988);
         }
 
         .acl-secondary-accent {
@@ -498,30 +732,39 @@ ACL.createStyleSheet = function () {
 
         .acl-secondary + .acl-secondary,
         .acl-form + .acl-secondary {
-            margin-top: 8px;
+            margin-top: 10px;
         }
 
         /* Avisos de estado y error */
         .acl-error,
         .acl-ok {
             margin: 0 0 12px;
-            padding: 9px 12px;
-            border-radius: 10px;
+            padding: 10px 12px;
+            border-radius: 9px;
             font-size: 13.5px;
             font-weight: 500;
-            line-height: 1.4;
-            animation: acl-banner-in 220ms var(--ease-out) both;
+            line-height: 1.42;
+            animation: acl-banner-in 170ms var(--acl-ease-settle) both;
         }
 
         .acl-error {
             background: var(--danger-bg);
             border: 1px solid var(--danger-border);
+            border-left: 3px solid var(--danger);
             color: var(--danger);
+        }
+
+        .acl-form:has(.acl-primary.is-countdown) .acl-error {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            border-left-color: var(--warn);
+            color: var(--warn);
         }
 
         .acl-ok {
             background: var(--ok-bg);
             border: 1px solid var(--ok-border);
+            border-left: 3px solid var(--ok);
             color: var(--ok);
         }
 
@@ -548,7 +791,7 @@ ACL.createStyleSheet = function () {
             border-radius: 6px;
             font-weight: 500;
             list-style: none;
-            transition: color 150ms ease;
+            transition: color 150ms var(--acl-ease-press);
         }
 
         .acl-help summary::-webkit-details-marker {
@@ -562,7 +805,7 @@ ACL.createStyleSheet = function () {
             border-right: 1.8px solid currentColor;
             border-bottom: 1.8px solid currentColor;
             transform: rotate(-45deg);
-            transition: transform 200ms var(--ease-out);
+            transition: transform var(--acl-dur-ui) var(--acl-ease-settle);
             margin-right: 2px;
         }
 
@@ -577,7 +820,10 @@ ACL.createStyleSheet = function () {
         .acl-help p {
             margin: 8px 0 0;
             line-height: 1.5;
-            animation: acl-banner-in 200ms var(--ease-out) both;
+        }
+
+        .acl-help[open] p {
+            animation: acl-help-in 180ms var(--acl-ease-settle) both;
         }
 
         /* Controles segmentados (modo y tiempo) */
@@ -601,7 +847,7 @@ ACL.createStyleSheet = function () {
             grid-template-columns: repeat(2, 1fr);
             gap: 4px;
             padding: 4px;
-            border-radius: 13px;
+            border-radius: 11px;
             background: var(--soft);
             border: 1px solid var(--card-border);
         }
@@ -622,26 +868,18 @@ ACL.createStyleSheet = function () {
             min-height: 36px;
             padding: 4px 6px;
             border: 1px solid transparent;
-            border-radius: 9px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 500;
             color: var(--muted);
             text-align: center;
             cursor: pointer;
-            transition:
-                background-color 180ms ease,
-                color 180ms ease,
-                box-shadow 180ms ease,
-                transform 120ms ease;
+            transition: background-color 150ms var(--acl-ease-press), color 150ms var(--acl-ease-press);
         }
 
         .acl-option:hover {
             color: var(--text);
             background: var(--soft-hover);
-        }
-
-        .acl-option:active {
-            transform: scale(0.97);
         }
 
         .acl-option input {
@@ -655,10 +893,9 @@ ACL.createStyleSheet = function () {
         }
 
         .acl-option:has(input:checked) {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            background: var(--accent);
             color: var(--on-accent);
             font-weight: 600;
-            box-shadow: 0 4px 12px -3px var(--accent-ring);
         }
 
         .acl-option:has(input:focus-visible) {
@@ -719,11 +956,11 @@ ACL.createStyleSheet = function () {
             align-items: center;
             gap: 10px;
             padding: 8px 10px;
-            border-radius: 11px;
+            border-radius: 9px;
             background: var(--soft);
             border: 1px solid var(--card-border);
             font-size: 13px;
-            transition: background-color 150ms ease, border-color 150ms ease;
+            transition: background-color 150ms var(--acl-ease-press), border-color 150ms var(--acl-ease-press);
         }
 
         .acl-row:hover {
@@ -742,17 +979,17 @@ ACL.createStyleSheet = function () {
 
         .acl-site-dot[data-site="chatgpt"] {
             background: var(--site-chatgpt);
-            box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+            box-shadow: 0 0 0 3px rgba(19, 138, 107, 0.16);
         }
 
         .acl-site-dot[data-site="claude"] {
             background: var(--site-claude);
-            box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.18);
+            box-shadow: 0 0 0 3px rgba(196, 101, 69, 0.18);
         }
 
         .acl-site-dot[data-site="gemini"] {
             background: var(--site-gemini);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+            box-shadow: 0 0 0 3px rgba(45, 108, 223, 0.18);
         }
 
         .acl-row-label {
@@ -774,7 +1011,7 @@ ACL.createStyleSheet = function () {
             font-size: 12.5px;
             font-weight: 600;
             text-decoration: none;
-            transition: background-color 140ms ease, color 140ms ease;
+            transition: background-color 140ms var(--acl-ease-press), color 140ms var(--acl-ease-press);
         }
 
         .acl-root .acl-link:hover {
@@ -806,12 +1043,12 @@ ACL.createStyleSheet = function () {
 
         /* Ajustes específicos del popup de la barra del navegador */
         html:has(> body.acl-popup) {
-            background: #ffffff;
+            background: #F8FAF9;
         }
 
         @media (prefers-color-scheme: dark) {
             html:has(> body.acl-popup) {
-                background: #121622;
+                background: #19252A;
             }
         }
 
@@ -822,10 +1059,6 @@ ACL.createStyleSheet = function () {
             padding: 16px 18px;
             overflow-x: hidden;
             background-color: var(--card-solid);
-            background-image:
-                radial-gradient(circle at 12% 0%, var(--glow-1) 0%, transparent 55%),
-                radial-gradient(circle at 92% 100%, var(--glow-2) 0%, transparent 50%);
-            background-repeat: no-repeat;
         }
 
         .acl-popup .acl-head {
@@ -835,20 +1068,20 @@ ACL.createStyleSheet = function () {
         }
 
         .acl-popup .acl-badge {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             margin-bottom: 0;
-            border-radius: 11px;
             flex-shrink: 0;
         }
 
-        .acl-popup .acl-icon {
-            width: 19px;
-            height: 19px;
+        .acl-popup .acl-emblem-ticks {
+            display: none;
         }
 
         .acl-popup .acl-title {
+            font-family: var(--font-ui);
             font-size: 17px;
+            font-weight: 600;
             margin-bottom: 1px;
         }
 
@@ -883,21 +1116,119 @@ ACL.createStyleSheet = function () {
             max-height: 132px;
         }
 
-        /* Animaciones */
+        /* Responsive de la pantalla de bloqueo */
+        @media (max-width: 859px) {
+            .acl-lock-shell {
+                max-width: 440px;
+                gap: 22px;
+            }
+
+            .acl-lock-bar {
+                min-height: 48px;
+                padding-bottom: 12px;
+            }
+
+            .acl-lock-settings {
+                min-height: 40px;
+            }
+
+            .acl-lock-stage,
+            .acl-lock-shell[data-mode="loading"] .acl-lock-stage,
+            .acl-lock-shell[data-mode="unavailable"] .acl-lock-stage {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .acl-screen .acl-badge {
+                width: 52px;
+                height: 52px;
+                margin-bottom: 16px;
+            }
+
+            .acl-screen .acl-title {
+                font-size: clamp(24px, 6.5vw, 30px);
+            }
+
+            .acl-lock-panel {
+                padding: 22px 20px;
+            }
+
+            .acl-lock-context-action {
+                width: 100%;
+            }
+
+            .acl-lock-context-action .acl-primary {
+                width: 100%;
+            }
+        }
+
+        @media (max-height: 640px) and (min-width: 860px) {
+            .acl-lock-shell {
+                gap: 20px;
+            }
+
+            .acl-lock-bar {
+                min-height: 48px;
+                padding-bottom: 12px;
+            }
+
+            .acl-screen .acl-badge {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 14px;
+            }
+        }
+
+        @media (max-height: 500px) and (max-width: 859px) {
+            .acl-screen {
+                padding: 14px 16px;
+            }
+
+            .acl-lock-shell {
+                gap: 16px;
+            }
+
+            .acl-lock-panel {
+                padding: 18px 16px;
+            }
+        }
+
+        /* Animaciones de precisión */
         @keyframes acl-appear {
             from { visibility: hidden; }
             to { visibility: visible; }
         }
 
-        @keyframes acl-fade-in {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes acl-delayed-in {
+            0% {
+                visibility: hidden;
+                opacity: 0;
+            }
+            1% {
+                visibility: visible;
+                opacity: 0;
+            }
+            100% {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+
+        @keyframes acl-shell-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.992);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         @keyframes acl-card-in {
             from {
                 opacity: 0;
-                transform: translateY(14px) scale(0.97);
+                transform: translateY(8px) scale(0.992);
             }
             to {
                 opacity: 1;
@@ -908,7 +1239,7 @@ ACL.createStyleSheet = function () {
         @keyframes acl-view-in {
             from {
                 opacity: 0;
-                transform: translateY(6px);
+                transform: translateY(4px);
             }
             to {
                 opacity: 1;
@@ -919,6 +1250,17 @@ ACL.createStyleSheet = function () {
         @keyframes acl-banner-in {
             from {
                 opacity: 0;
+                transform: translateY(-3px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes acl-help-in {
+            from {
+                opacity: 0;
                 transform: translateY(-4px);
             }
             to {
@@ -927,59 +1269,120 @@ ACL.createStyleSheet = function () {
             }
         }
 
+        @keyframes acl-eye-swap {
+            from {
+                opacity: 0.45;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
         @keyframes acl-shake {
             0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(3px); }
+            20% { transform: translateX(-4px); }
+            42% { transform: translateX(4px); }
+            64% { transform: translateX(-2.5px); }
+            82% { transform: translateX(1px); }
+        }
+
+        @keyframes acl-dial-recoil {
+            0%, 100% { transform: rotate(0deg); }
+            24% { transform: rotate(-10deg); }
+            52% { transform: rotate(7deg); }
+            78% { transform: rotate(-3deg); }
         }
 
         @keyframes acl-spin {
             to { transform: rotate(360deg); }
         }
 
-        @keyframes acl-pulse-ring {
-            0% {
-                opacity: 0.55;
-                transform: scale(0.94);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.26);
-            }
+        @keyframes acl-spinner-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        @keyframes acl-breathe {
-            0%, 100% { opacity: 0.72; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.04); }
-        }
-
-        @keyframes acl-aurora {
-            0% {
-                transform: translate3d(-2%, -2%, 0) scale(1);
-            }
-            100% {
-                transform: translate3d(2%, 2%, 0) scale(1.06);
-            }
+        @keyframes acl-dial-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .acl-screen::before,
-            .acl-page::before,
-            .acl-card,
+            .acl-lock-shell[data-revealed="enter"],
+            .acl-card:not(.acl-delayed),
             .acl-view,
             .acl-error,
             .acl-ok,
+            .acl-help[open] p,
             .acl-help p,
             .acl-badge,
-            .acl-badge::after,
-            .acl-badge.is-loading .acl-icon,
-            .acl-input-wrap.is-shaking {
+            .acl-emblem-dial,
+            .acl-badge.is-loading .acl-emblem-dial,
+            .acl-badge.is-error .acl-emblem-dial,
+            .acl-input-wrap.is-shaking,
+            .acl-toggle-vis svg {
                 animation: none !important;
             }
-            .acl-root * {
+
+            .acl-lock-shell.acl-delayed,
+            .acl-card.acl-delayed {
+                animation: acl-appear 0s 0.5s both !important;
+            }
+
+            .acl-primary.is-loading::before {
+                display: none !important;
+                animation: none !important;
+            }
+
+            .acl-primary:active:enabled,
+            .acl-secondary:active:enabled,
+            .acl-lock-settings:active:enabled,
+            .acl-toggle-vis:active {
+                transform: none !important;
+            }
+
+            .acl-root,
+            .acl-root *,
+            .acl-root *::before,
+            .acl-root *::after {
                 transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (forced-colors: active) {
+            .acl-lock-panel,
+            .acl-card,
+            .acl-lock-bar,
+            .acl-lock-settings,
+            .acl-input,
+            .acl-primary,
+            .acl-secondary,
+            .acl-error,
+            .acl-ok,
+            .acl-options-grid,
+            .acl-row {
+                border-color: CanvasText;
+                box-shadow: none;
+            }
+
+            .acl-badge {
+                color: CanvasText;
+            }
+
+            .acl-emblem-well {
+                fill: Canvas;
+                stroke: CanvasText !important;
+            }
+
+            .acl-emblem-body {
+                fill: Canvas;
+            }
+
+            .acl-option:has(input:checked) {
+                border-color: Highlight;
+                outline: 2px solid Highlight;
             }
         }
     `);

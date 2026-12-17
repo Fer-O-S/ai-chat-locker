@@ -5,32 +5,100 @@ ACL.createLockScreen = function ({ onUnlock }) {
     const root = host.attachShadow({ mode: "closed" });
     root.adoptedStyleSheets = [ACL.createStyleSheet()];
 
+    const brand = ACL.el("div", { class: "acl-lock-brand" }, [
+        ACL.smallIcon("lock"),
+        ACL.el("span", { text: "AI Chat Locker" })
+    ]);
+    const settingsBtn = ACL.el("button", {
+        type: "button",
+        class: "acl-lock-settings",
+        hidden: ""
+    }, [ACL.smallIcon("sliders"), "Ajustes"]);
+    settingsBtn.addEventListener("click", () => ACL.send({ type: "open-settings" }));
+
+    const bar = ACL.el("div", { class: "acl-lock-bar" }, [brand, settingsBtn]);
+
     const badge = ACL.lockIcon();
     const title = ACL.el("h1", { class: "acl-title", id: "acl-title" });
     const text = ACL.el("p", { class: "acl-text", id: "acl-text" });
-    const head = ACL.el("header", { class: "acl-head" }, [badge, title, text]);
-    const content = ACL.el("div");
-    const card = ACL.el("div", { class: "acl-card" }, [head, content]);
+    const head = ACL.el("header", { class: "acl-head acl-lock-head" }, [badge, title, text]);
+    const contextAction = ACL.el("div", { class: "acl-lock-context-action", hidden: "" });
+    const context = ACL.el("section", { class: "acl-lock-context" }, [head, contextAction]);
+
+    const panelBody = ACL.el("div", { class: "acl-lock-panel-body" });
+    const panel = ACL.el("section", { class: "acl-lock-panel", hidden: "" }, [panelBody]);
+
+    const stage = ACL.el("div", { class: "acl-lock-stage" }, [context, panel]);
+    const shell = ACL.el("div", { class: "acl-lock-shell", "data-mode": "loading" }, [bar, stage]);
     const dialog = ACL.el("dialog", {
         class: "acl-root acl-screen",
         "aria-labelledby": "acl-title",
         "aria-describedby": "acl-text"
-    }, [card]);
+    }, [shell]);
     root.append(dialog);
 
     let form = null;
     let shown = false;
     let mode = "loading";
+    let loadingShown = false;
+    let loadingTimer = null;
+
+    function clearLoadingTimer() {
+        if (loadingTimer !== null) {
+            clearTimeout(loadingTimer);
+            loadingTimer = null;
+        }
+    }
+
+    function scheduleLoadingReveal() {
+        clearLoadingTimer();
+        loadingShown = false;
+        if (!shown || mode !== "loading") return;
+        loadingTimer = setTimeout(() => {
+            loadingTimer = null;
+            if (shown && mode === "loading") loadingShown = true;
+        }, 500);
+    }
+
+    function animateView(target, shouldAnimate) {
+        target.classList.remove("acl-view");
+        if (!shouldAnimate) return;
+        void target.offsetWidth;
+        target.classList.add("acl-view");
+    }
+
+    function resolveSiteContext() {
+        const hostname = location.hostname.toLowerCase();
+        const site = ACL.siteByHost(hostname);
+        if (site) return { label: site.label, isAI: true };
+        if (hostname === "www.instagram.com" || hostname === "instagram.com") {
+            return { label: "Instagram", isAI: false };
+        }
+        return { label: null, isAI: false };
+    }
 
     function setBadgeState(state) {
-        badge.classList.remove("is-loading", "is-error", "is-unlocked");
+        badge.classList.remove("is-loading", "is-error", "is-countdown", "is-unlocked");
         if (state === "loading" || state === "busy") {
             badge.classList.add("is-loading");
         } else if (state === "error") {
             void badge.offsetWidth;
             badge.classList.add("is-error");
+        } else if (state === "countdown") {
+            badge.classList.add("is-countdown");
         } else if (state === "success") {
             badge.classList.add("is-unlocked");
+        }
+    }
+
+    function focusTarget() {
+        if (form) {
+            form.focus();
+            return;
+        }
+        if (!contextAction.hidden) {
+            const actionButton = contextAction.querySelector(".acl-primary");
+            if (actionButton) actionButton.focus();
         }
     }
 
@@ -44,7 +112,7 @@ ACL.createLockScreen = function ({ onUnlock }) {
         // Un dialog que salió del DOM puede conservar "open" sin ser modal
         if (dialog.open && !dialog.matches(":modal")) dialog.close();
         if (!dialog.open) dialog.showModal();
-        if (form) form.focus();
+        focusTarget();
     }
 
     dialog.addEventListener("cancel", event => event.preventDefault());
@@ -52,20 +120,55 @@ ACL.createLockScreen = function ({ onUnlock }) {
         if (shown && !dialog.open) open();
     });
 
-    function render(newMode, titleText, bodyText, formOptions, extra = []) {
+    function render(newMode, titleText, bodyText, {
+        formOptions = null,
+        panelExtra = [],
+        contextActions = []
+    } = {}) {
         mode = newMode;
-        // En un chat público la carga dura un instante: la tarjeta solo aparece si se alarga
-        card.classList.toggle("acl-delayed", mode === "loading");
+        shell.setAttribute("data-mode", mode);
+        // En un chat público la carga dura un instante: el contenido solo aparece si se alarga
+        shell.classList.toggle("acl-delayed", mode === "loading");
+
+        let animateContent = false;
+        if (mode === "loading") {
+            shell.removeAttribute("data-revealed");
+            if (shown) {
+                scheduleLoadingReveal();
+            } else {
+                clearLoadingTimer();
+                loadingShown = false;
+            }
+        } else {
+            clearLoadingTimer();
+            const alreadyVisible = loadingShown || shell.hasAttribute("data-revealed");
+            loadingShown = false;
+            shell.setAttribute("data-revealed", alreadyVisible ? "steady" : "enter");
+            animateContent = alreadyVisible;
+        }
+
         setBadgeState(mode === "loading" ? "loading" : mode === "unavailable" ? "error" : "idle");
+
         if (form) form.destroy();
         form = formOptions
             ? ACL.createPinForm({ ...formOptions, onStateChange: setBadgeState })
             : null;
+
         title.textContent = titleText;
         text.textContent = bodyText;
-        content.className = mode === "loading" ? "" : "acl-view";
-        content.replaceChildren(...(form ? [form.element] : []), ...extra);
-        if (shown && form) form.focus();
+
+        settingsBtn.hidden = mode !== "unlock";
+
+        contextAction.replaceChildren(...contextActions);
+        contextAction.hidden = contextActions.length === 0;
+        animateView(contextAction, animateContent && !contextAction.hidden);
+
+        const panelNodes = [...(form ? [form.element] : []), ...panelExtra];
+        panelBody.replaceChildren(...panelNodes);
+        panel.hidden = panelNodes.length === 0;
+        animateView(panelBody, animateContent && !panel.hidden);
+
+        if (shown) focusTarget();
     }
 
     return {
@@ -73,14 +176,19 @@ ACL.createLockScreen = function ({ onUnlock }) {
         isSetup: () => mode === "setup",
 
         show() {
+            const wasShown = shown;
             shown = true;
             open();
+            if (!wasShown && mode === "loading") scheduleLoadingReveal();
         },
 
         hide() {
             shown = false;
+            clearLoadingTimer();
+            loadingShown = false;
             dialog.close();
             host.remove();
+            shell.removeAttribute("data-revealed");
             render("loading", "", "");
         },
 
@@ -92,7 +200,7 @@ ACL.createLockScreen = function ({ onUnlock }) {
         },
 
         focus() {
-            if (shown && form && !root.activeElement) form.focus();
+            if (shown && !root.activeElement) focusTarget();
         },
 
         clearError() {
@@ -100,49 +208,70 @@ ACL.createLockScreen = function ({ onUnlock }) {
         },
 
         renderLoading() {
-            render("loading", "Chat protegido", "Cargando…");
+            render("loading", "Comprobando protección", "Verificando el estado de esta pestaña.");
         },
 
         renderUnavailable() {
             const reload = ACL.el("button", { class: "acl-primary", type: "button", text: "Recargar página" });
             reload.addEventListener("click", () => location.reload());
-            render("unavailable", "No se pudo conectar con la extensión", "Recarga la página para volver a intentarlo.", null, [
-                ACL.el("div", { class: "acl-form" }, [reload])
-            ]);
+            render("unavailable", "La extensión no responde", "Recarga la página para reconectar AI Chat Locker.", {
+                contextActions: [reload]
+            });
         },
 
         renderSetup() {
-            render("setup", "Crea tu PIN", `Protegerá tus chats en este navegador. Usa ${ACL.MIN_PIN_LENGTH} caracteres o más.`, {
-                fields: ACL.NEW_PIN_FIELDS,
-                submitLabel: "Guardar PIN",
-                validate: ACL.validateNewPinPair,
-                submit: values => ACL.send({ type: "create-pin", pin: values.newPin }),
-                onSuccess: onUnlock
+            const hint = ACL.el("p", {
+                class: "acl-lock-hint",
+                text: "El PIN no se puede recuperar si lo olvidas."
             });
+            render(
+                "setup",
+                "Crea tu PIN",
+                `Protegerá tus sesiones en este navegador. Usa entre ${ACL.MIN_PIN_LENGTH} y ${ACL.MAX_PIN_LENGTH} caracteres: números, letras o una frase corta.`,
+                {
+                    formOptions: {
+                        fields: ACL.NEW_PIN_FIELDS,
+                        submitLabel: "Guardar PIN",
+                        validate: ACL.validateNewPinPair,
+                        submit: values => ACL.send({ type: "create-pin", pin: values.newPin }),
+                        onSuccess: onUnlock
+                    },
+                    panelExtra: [hint]
+                }
+            );
         },
 
         // onLeave: salida hacia el resto del sitio cuando solo está bloqueado un chat
         renderUnlock({ retryAfterMs, onLeave }) {
-            const extra = [];
+            const siteInfo = resolveSiteContext();
+            const titleText = onLeave
+                ? (siteInfo.label ? `Este chat de ${siteInfo.label} está protegido` : "Este chat está protegido")
+                : (siteInfo.label ? `${siteInfo.label} está protegido` : "Este sitio está protegido");
+            const bodyText = onLeave
+                ? "Los demás chats siguen disponibles."
+                : (siteInfo.isAI ? "Escribe tu PIN para volver a tus conversaciones." : "Escribe tu PIN para volver a esta sesión.");
+
+            const panelExtra = [];
             if (onLeave) {
                 const leave = ACL.el("button", { class: "acl-secondary", type: "button", text: "Salir de este chat" });
                 leave.addEventListener("click", onLeave);
-                extra.push(leave);
+                panelExtra.push(leave);
             }
-            const settings = ACL.el("button", { class: "acl-secondary", type: "button", text: "Ajustes" });
-            settings.addEventListener("click", () => ACL.send({ type: "open-settings" }));
             const help = ACL.el("details", { class: "acl-help" }, [
                 ACL.el("summary", { text: "¿Olvidaste tu PIN?" }),
-                ACL.el("p", { text: "El PIN no se puede recuperar. Para crear otro, quita AI Chat Locker desde la página de extensiones del navegador y vuelve a instalarlo." })
+                ACL.el("p", { text: "El PIN no se puede recuperar. Quita AI Chat Locker en las extensiones del navegador y vuelve a instalarlo para crear uno nuevo." })
             ]);
-            extra.push(settings, help);
-            const bodyText = onLeave ? "Este chat necesita tu PIN. Los demás siguen disponibles." : "Escribe tu PIN para continuar.";
-            render("unlock", "Chat protegido", bodyText, {
-                fields: [{ name: "pin", label: "PIN" }],
-                submitLabel: "Desbloquear",
-                submit: values => ACL.send({ type: "verify-pin", pin: values.pin }),
-                onSuccess: onUnlock
-            }, extra);
+            panelExtra.push(help);
+
+            render("unlock", titleText, bodyText, {
+                formOptions: {
+                    fields: [{ name: "pin", label: "PIN" }],
+                    submitLabel: "Desbloquear",
+                    submit: values => ACL.send({ type: "verify-pin", pin: values.pin }),
+                    onSuccess: onUnlock
+                },
+                panelExtra
+            });
             if (retryAfterMs > 0) form.wait(retryAfterMs);
         }
     };
