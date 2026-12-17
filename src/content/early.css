@@ -2,7 +2,7 @@
    Con visibility el contenido tampoco se puede enfocar ni seleccionar. */
 html:not([data-ai-chat-locker="unlocked"]) {
     overflow: hidden !important;
-    background: #f4f6fb !important;
+    background: #E9EEEC !important;
 }
 
 html:not([data-ai-chat-locker="unlocked"]) body,
@@ -20,6 +20,6 @@ html:not([data-ai-chat-locker="unlocked"]) body {
 
 @media (prefers-color-scheme: dark) {
     html:not([data-ai-chat-locker="unlocked"]) {
-        background: #090b12 !important;
+        background: #121C20 !important;
     }
 }
