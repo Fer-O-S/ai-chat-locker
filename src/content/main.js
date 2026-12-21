@@ -184,7 +184,7 @@
         }
         if (changes.lockSignal) lockIfNeeded();
         // El PIN se acaba de crear desde otra pestaña o el popup
-        if (changes.pinRecord && locked && lockScreen.isSetup()) refreshScreen();
+        if (changes.pinRecord && locked && lockScreen.isWaitingForSetup()) refreshScreen();
     });
 
     // El popup pregunta qué chat está abierto en la pestaña

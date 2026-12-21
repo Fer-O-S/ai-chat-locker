@@ -3,10 +3,29 @@
 
     const app = document.getElementById("app");
     let form = null;
-    // Solo vive mientras el popup está abierto; cada cambio se vuelve a verificar con él
+    // Solo vive mientras los ajustes están abiertos; cada cambio se vuelve a verificar con él
     let currentPin = "";
     // Chat abierto en la pestaña activa, si lo hay
     let currentChat = null;
+
+    // Con "Al recargar" los ajustes también caducan: abiertos permiten quitar la protección
+    const DEFAULT_MINUTES = 5;
+    const monitor = ACL.createInactivityMonitor({ onExpire: closeSettings });
+
+    // Olvida el PIN y vuelve a pedirlo
+    function closeSettings() {
+        currentPin = "";
+        monitor.stop();
+        app.replaceChildren();
+        start();
+    }
+
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local") return;
+        if (changes.inactivityMinutes) monitor.setMinutes(changes.inactivityMinutes.newValue || DEFAULT_MINUTES);
+        if (changes.lastActivity) monitor.remoteActivity(changes.lastActivity.newValue);
+        if (changes.lockSignal && currentPin) closeSettings();
+    });
 
     function applyBadgeState(badge, state) {
         badge.classList.remove("is-loading", "is-error", "is-countdown", "is-unlocked");
@@ -63,10 +82,7 @@
                 renderUnavailable();
                 return;
             }
-            currentPin = "";
             window.close();
-            // La pestaña de ajustes puede seguir abierta: vuelve a pedir el PIN
-            start();
         }, { icon: "lock" });
     }
 
@@ -191,10 +207,14 @@
 
     async function renderSettings(message = "") {
         const status = await ACL.send({ type: "status" });
+        // Se bloqueó mientras llegaba la respuesta
+        if (!currentPin) return;
         if (!status.ok) {
             renderUnavailable();
             return;
         }
+        monitor.setMinutes(status.minutes || DEFAULT_MINUTES);
+        monitor.start();
 
         const feedback = ACL.el("p", { class: "acl-ok", role: "status", text: message });
         const error = ACL.el("p", { class: "acl-error", role: "alert" });

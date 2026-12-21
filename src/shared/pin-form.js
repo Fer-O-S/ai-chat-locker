@@ -330,6 +330,8 @@ ACL.createPinForm = function ({ fields, submitLabel, validate, submit, onSuccess
         element: form,
         clearError,
         wait,
+        // Enviando el PIN o mostrando el acierto
+        isSubmitting: () => busy || successTimer !== null,
         focus: () => inputs[firstField].focus(),
         destroy: () => {
             clearInterval(countdown);
