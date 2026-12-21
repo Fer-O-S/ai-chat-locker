@@ -12,7 +12,7 @@ Extensión de navegador que protege con un PIN tus conversaciones de IA y sesion
 - **Sin pérdida de texto:** al bloquearse por inactividad no se recarga la página, así que los borradores se conservan.
 - **Detección de respuestas:** si la IA está respondiendo, el bloqueo se pospone y se reintenta cada 5 segundos, hasta un máximo de 10 minutos.
 - **Bloquear ahora:** desde el popup o con `Alt+Shift+L` (se puede cambiar en la página de atajos del navegador).
-- **Ajustes protegidos:** cambiar el PIN o el tiempo requiere escribir el PIN actual.
+- **Ajustes protegidos:** cambiar el PIN o el tiempo requiere escribir el PIN actual. Si los dejas abiertos, se cierran al bloquear o por inactividad (a los 5 minutos si elegiste "Al recargar").
 - **Límite de intentos:** al quinto fallo hay que esperar 30 segundos. La espera se duplica con cada fallo, hasta 15 minutos.
 - **Tema claro y oscuro:** sigue la preferencia del sistema.
 

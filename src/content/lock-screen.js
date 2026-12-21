@@ -173,7 +173,8 @@ ACL.createLockScreen = function ({ onUnlock }) {
 
     return {
         host,
-        isSetup: () => mode === "setup",
+        // Falso en la pestaña que está creando el PIN: ella misma se desbloquea al terminar
+        isWaitingForSetup: () => mode === "setup" && !form.isSubmitting(),
 
         show() {
             const wasShown = shown;
